@@ -2,7 +2,12 @@
 
 > **Lock down your code. Refactor without fear.**
 
-A suite of portable [Agent Skills](https://agentskills.io/) — for Codex, Claude Code, Google Antigravity, Cline, and Cursor — that turns any AI model — *even small, cheap ones* — into a disciplined test engineer. It generates unit tests that capture your code's **current behavior**, proves those tests actually hold with **mutation testing**, then lets you **refactor at full speed** with a safety net it never touches.
+A suite of portable [Agent Skills](https://agentskills.io/) for Antigravity
+CLI, Codex, Claude Code, Cline, and Pi that turns any AI model—even small,
+cheap ones—into a disciplined test engineer. It generates unit tests that
+capture your code's **current behavior**, proves those tests actually hold
+with **mutation testing**, then lets you **refactor at full speed** with a
+safety net it never touches.
 
 Your code stays yours. Your tests stay honest. Your coverage number finally means something.
 
@@ -21,7 +26,9 @@ Every AI coding agent can *write tests*. Almost none can be *trusted* with them:
 
 ## What's inside
 
-Six portable skills, one per job (canonical sources under [`skills/shared/`](skills/shared/)). Ask your agent to "use the `agentic-…` skill" — Claude Code, Antigravity, and Cline also expose each as a `/agentic-…` slash command; Codex uses a `$` skill mention.
+Six portable skills, one per job (authoritative sources under
+[`.agents/skills/`](.agents/skills/)). Ask your agent to “use the
+`agentic-…` skill.” Host shortcuts are optional.
 
 | Skill | What it does |
 |---|---|
@@ -35,7 +42,8 @@ Six portable skills, one per job (canonical sources under [`skills/shared/`](ski
 ## 30-second start
 
 ```
-you:   /agentic-unit-test src/pricing.ts branch 90 per-file
+you:   Use the agentic-unit-test skill on src/pricing.ts with branch coverage,
+       a 90% per-file goal.
 cline: ✅ preconditions… 📊 baseline 0%… 📝 plan written… 🏗️ generating…
        ─────────────────────────────────────
        Goal: branch ≥ 90% per-file — MET (93.4%)
@@ -45,8 +53,8 @@ cline: ✅ preconditions… 📊 baseline 0%… 📝 plan written… 🏗️ gen
 Then make it bulletproof, and use it:
 
 ```
-/agentic-mutation-check 85        ← prove the tests bite
-/agentic-refactor src/pricing.ts make it faster   ← refactor with the net up
+Use the agentic-mutation-check skill with an 85% goal.       ← prove the tests bite
+Use the agentic-refactor skill on src/pricing.ts; make it faster. ← refactor with the net up
 ```
 
 ## The guarantees
@@ -81,8 +89,17 @@ Installation is agent-guided only — there are no install scripts. Paste this i
 Fetch https://raw.githubusercontent.com/jpbaking/agentic-tests/main/AGENT-INSTALL.md and follow its instructions exactly to install Agentic Tests. Merge with — never blindly overwrite — any existing files, and report every file you created or changed.
 ```
 
-The agent acquires the sources itself (`git clone`, repo zip, or `gh`) and copies each skill from [`skills/shared/`](skills/shared/) into your **user-global** skill directories — `~/.agents/skills/` (Codex), `~/.claude/skills/` (Claude Code), `~/.gemini/config/skills/` (Antigravity), `~/.cline/skills/` (Cline); Cursor discovers the `~/.agents/skills/` copy natively. Nothing is added to your repos: the only per-project footprint is the generated agent tests themselves, which are committed (they're the safety net). The install is per-user; teammates install for themselves. See [Getting started](docs/getting-started.md) for details.
+The agent acquires the sources itself (`git clone`, repo zip, or `gh`) and
+copies each skill from [`.agents/skills/`](.agents/skills/) into your
+**user-global** skill directories: `~/.agents/skills/` (Codex and Pi),
+`~/.claude/skills/` (Claude Code),
+`~/.gemini/antigravity-cli/skills/` (Antigravity CLI), and
+`~/.cline/skills/` (Cline). Nothing is added to your repos: the only
+per-project footprint is the generated agent tests themselves, which are
+committed because they are the safety net. The install is per-user; teammates
+install for themselves. See [Getting started](docs/getting-started.md) for
+details.
 
 ## Learn more
 
-📚 **[User guide](docs/)** — [Getting started](docs/getting-started.md) · [Core concepts](docs/concepts.md) · [Command reference](docs/commands.md) · [The lock-down lifecycle](docs/lifecycle.md) · [Troubleshooting & FAQ](docs/troubleshooting.md)
+📚 **[User guide](docs/)** — [Getting started](docs/getting-started.md) · [Core concepts](docs/concepts.md) · [Skill reference](docs/commands.md) · [The lock-down lifecycle](docs/lifecycle.md) · [Troubleshooting & FAQ](docs/troubleshooting.md)
