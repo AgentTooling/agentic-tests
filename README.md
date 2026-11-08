@@ -3,7 +3,7 @@
 > **Lock down your code. Refactor without fear.**
 
 A suite of portable [Agent Skills](https://agentskills.io/) for Antigravity
-CLI, Codex, Claude Code, Cline, and Pi that turns any AI model—even small,
+CLI, Codex, Claude Code, Gemini CLI, Cline, and OpenCode that turns any AI model—even small,
 cheap ones—into a disciplined test engineer. It generates unit tests that
 capture your code's **current behavior**, proves those tests actually hold
 with **mutation testing**, then lets you **refactor at full speed** with a
@@ -86,18 +86,28 @@ Every instruction is written so a small model can't wander: numbered steps with 
 Installation is agent-guided only — there are no install scripts. Paste this into your coding agent:
 
 ```
-Fetch https://raw.githubusercontent.com/jpbaking/agentic-tests/main/AGENT-INSTALL.md and follow its instructions exactly to install Agentic Tests. Merge with — never blindly overwrite — any existing files, and report every file you created or changed.
+Install Agentic Tests. Using git with my existing credentials (do not download
+raw files or archives), clone https://github.com/jpbaking/agentic-tests with
+--depth 1 into a new temporary directory outside any project. Then read
+AGENT-INSTALL.md from that clone and follow it exactly. Merge with—never
+blindly overwrite—any existing files, ask me which harnesses to install for,
+and report every file you created or changed.
 ```
 
-The agent acquires the sources itself (`git clone`, repo zip, or `gh`) and
-copies each skill from [`.agents/skills/`](.agents/skills/) into your
-**user-global** skill directories: `~/.agents/skills/` (Codex and Pi),
-`~/.claude/skills/` (Claude Code),
-`~/.gemini/antigravity-cli/skills/` (Antigravity CLI), and
-`~/.cline/skills/` (Cline). Nothing is added to your repos: the only
-per-project footprint is the generated agent tests themselves, which are
-committed because they are the safety net. The install is per-user; teammates
-install for themselves. See [Getting started](docs/getting-started.md) for
+Without a tag, the prompt installs the default branch as it is at clone time;
+add `at tag vX.Y.Z` (cloned with `--branch vX.Y.Z`) to pin a release. On a
+fork, mirror, or enterprise host, substitute the remote you clone from.
+
+**What the prompt does:** your agent clones this repository with your own git
+credentials and executes [AGENT-INSTALL.md](./AGENT-INSTALL.md), the authoritative
+install contract. It copies each skill from the authoritative `.agents/skills/`
+tree into your **user-global** skill directories and writes nowhere else:
+`~/.agents/skills/` (Codex, Gemini CLI, Cline, OpenCode), `~/.claude/skills/`
+(Claude Code), and `~/.gemini/antigravity-cli/skills/` (Antigravity CLI).
+There is no global rule. Nothing is added to your repos: the only per-project
+footprint is the generated agent tests themselves, which are committed because
+they are the safety net. The install is per-user; teammates install for
+themselves. Re-run anytime to update; the contract also covers uninstall. See [Getting started](docs/getting-started.md) for
 details.
 
 ## Learn more

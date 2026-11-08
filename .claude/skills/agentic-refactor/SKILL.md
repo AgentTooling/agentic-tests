@@ -16,7 +16,7 @@ The mirror image of `agentic-unit-test`: there, tests change and code is frozen;
 ## Step 1 — Ask the user
 
 1. "What should be refactored/optimized (files + goal: readability, performance, structure, ...)?"
-2. "Is current agent-test coverage of those files enough to refactor safely?" — run the agent-tests-only coverage command (recipes: `../agentic-unit-test/docs/coverage-recipes.md`) and show the per-file numbers for the target files. If any target file is poorly covered, recommend using the `agentic-unit-test` skill on that file first and let the user decide.
+2. "Is current agent-test coverage of those files enough to refactor safely?" — run the agent-tests-only coverage command (recipes: the `agentic-unit-test` skill's `references/coverage-recipes.md`, installed beside this skill) and show the per-file numbers for the target files. If any target file is poorly covered, recommend using the `agentic-unit-test` skill on that file first and let the user decide.
 
 ## Step 2 — Preconditions (STOP if any fails)
 

@@ -54,7 +54,7 @@ Run these checks. If one fails, tell the user exactly what failed and STOP.
 
 ## Step 3 — Baseline + plan
 
-1. Run coverage on agent tests only. Open `docs/coverage-recipes.md` (in this skill folder) and copy the command for your framework. If no agent tests exist yet, coverage is 0% — that is fine.
+1. Run coverage on agent tests only. Open `references/coverage-recipes.md` (in this skill folder) and copy the command for your framework. If no agent tests exist yet, coverage is 0% — that is fine.
 2. Create `agentic-test-plan.md` at the repo root (if it exists, resume it instead — see "Resuming" below). Use exactly this format:
 
 ```markdown
@@ -78,8 +78,8 @@ For the current plan entry, repeat this loop:
 
 1. Mark the entry `in-progress`.
 2. Write (or extend) the agent test for that file. Test the public functions/branches that coverage shows as uncovered.
-   - New file? Copy the skeleton for your language from `docs/templates/` (in this skill folder).
-   - Need to isolate time, randomness, network, filesystem, or a dependency? Open `docs/mocking-recipes.md`.
+   - New file? Copy the skeleton for your language from `assets/templates/` (in this skill folder).
+   - Need to isolate time, randomness, network, filesystem, or a dependency? Open `references/mocking-recipes.md`.
 3. Run only that test file **3 times in a row** (flakiness check — a flaky test is worse than no test).
 4. Did all 3 runs pass, AND does every test obey the quality rules below?
    - **Yes** → go to step 5.

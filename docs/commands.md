@@ -3,9 +3,9 @@
 Every procedure is a portable [Agent Skill](https://agentskills.io/). Invoke it
 by asking your agent to “use the `agentic-…` skill”; implicit activation also
 works when your request matches the description. Host-specific selectors are
-optional: Antigravity CLI and Claude Code use slash commands, Codex uses `$`,
-Cline supports native slash commands and committed `.md` shims, and Pi uses
-`/skill:<name>` when skill commands are enabled. Supply requested inputs in
+optional: Antigravity CLI, Claude Code, and Cline use `/<name>`, Codex uses
+`$`, OpenCode uses `@<name>`, and in Gemini CLI you name the skill in the
+prompt. Supply requested inputs in
 plain language; the skills do not depend on positional interpolation.
 
 ---

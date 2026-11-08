@@ -9,7 +9,7 @@ Read-only: do NOT create, edit, or delete any test, source, config, or plan
 file. Report and stop.
 
 1. Read the `agentic-unit-test` skill's `SKILL.md` for the agent-test
-   definitions, and `docs/coverage-recipes.md` next to it for the
+   definitions, and `references/coverage-recipes.md` next to it for the
    agent-tests-only coverage command. Both live in the sibling
    `agentic-unit-test` skill directory (`../agentic-unit-test/` relative to
    this file). If that skill is not installed, say so and STOP.

@@ -20,7 +20,7 @@ Working as intended — after 3 failed tries the agent reverts to the last worki
 |---|---|---|
 | `not isolatable without source change` | no seam: hardwired `new Database()`, direct `System.getenv`, non-virtual C++ dep | accept the gap, or add a seam yourself (your edit, not the agent's) and re-run |
 | deep/unreachable branch | needs state the public API can't produce | accept, or reconsider whether the branch is dead code |
-| flaky | test passed some of 3 runs | usually real time/randomness/shared state — point the agent at the [mocking recipes](../.agents/skills/agentic-unit-test/docs/mocking-recipes.md) |
+| flaky | test passed some of 3 runs | usually real time/randomness/shared state — point the agent at the [mocking recipes](../.agents/skills/agentic-unit-test/references/mocking-recipes.md) |
 
 **Coverage goal NOT MET at the end.**
 The report says by how much and which files fell short. Options: re-run scoped to the weak files, lower the goal, or accept — the report never rounds up on your behalf.
@@ -40,7 +40,7 @@ surprises in its report's **Notes** section. Decide yourself: if it's a bug,
 fix your code, then use the `agentic-test-update` skill and confirm the diff.
 
 **My weak/cheap model still writes bad React tests.**
-Make sure it's actually reading the recipes — they're loaded on demand from the skill's `docs/`. The recipes exist precisely for this: [react-redux.md](../.agents/skills/agentic-unit-test/docs/mocking-recipes/react-redux.md) (real store per test, never mock `useSelector`) and [react-general.md](../.agents/skills/agentic-unit-test/docs/mocking-recipes/react-general.md) (probe routes, real providers, `findBy` for async). If it keeps mocking `react-redux`, quote Rule zero back at it in your prompt.
+Make sure it's actually reading the recipes — they're loaded on demand from the skill's `references/`. The recipes exist precisely for this: [react-redux.md](../.agents/skills/agentic-unit-test/references/mocking-recipes/react-redux.md) (real store per test, never mock `useSelector`) and [react-general.md](../.agents/skills/agentic-unit-test/references/mocking-recipes/react-general.md) (probe routes, real providers, `findBy` for async). If it keeps mocking `react-redux`, quote Rule zero back at it in your prompt.
 
 ## FAQ
 
@@ -50,7 +50,7 @@ Make sure it's actually reading the recipes — they're loaded on demand from th
 teammates. They're normal test files. (The `agentic-test-clean` skill can
 always remove them wholesale.)
 
-**Can I run this in CI?** The suite itself is interactive-by-design (it asks for goals, confirmations). But the *generated* tests run anywhere your normal suite runs — see the [coverage recipes](../.agents/skills/agentic-unit-test/docs/coverage-recipes.md) for agent-tests-only commands you can wire into CI.
+**Can I run this in CI?** The suite itself is interactive-by-design (it asks for goals, confirmations). But the *generated* tests run anywhere your normal suite runs — see the [coverage recipes](../.agents/skills/agentic-unit-test/references/coverage-recipes.md) for agent-tests-only commands you can wire into CI.
 
 **Why can't the agent just fix my code when a test fails?** Because then the
 test proves nothing. One-directional trust — code is the spec, tests conform
