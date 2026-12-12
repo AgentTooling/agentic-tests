@@ -87,7 +87,7 @@ Installation is agent-guided only — there are no install scripts. Paste this i
 
 ```
 Install Agentic Tests. Using git with my existing credentials (do not download
-raw files or archives), clone https://github.com/jpbaking/agentic-tests
+raw files or archives), clone https://github.com/AgentTooling/agentic-tests
 at tag v4.0.0 with --depth 1 into a new temporary directory outside any
 project. Then read AGENT-INSTALL.md from that clone and follow it exactly.
 Merge with—never blindly overwrite—any existing files, ask me which harnesses

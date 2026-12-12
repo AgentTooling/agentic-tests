@@ -12,7 +12,7 @@ per-project footprint is the agent-test files the skills generate during use
 the project's safety net and **belong in version control** (never gitignore
 them).
 
-Source remote: `https://github.com/jpbaking/agentic-tests`. If the user named a fork, mirror, enterprise host,
+Source remote: `https://github.com/AgentTooling/agentic-tests`. If the user named a fork, mirror, enterprise host,
 SSH remote, or tag, substitute it everywhere below.
 
 Acquire sources **only with `git` or `gh`**, using the user's existing
